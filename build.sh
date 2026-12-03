@@ -9,12 +9,12 @@
 
 main() {
 
-  DART_SASS_VERSION=1.97.2
-  GO_VERSION=1.25.5
-  HUGO_VERSION=0.160.1
-  NODE_VERSION=24.12.0
+  DART_SASS_VERSION=1.108.2
+  GO_VERSION=1.27.4
+  HUGO_VERSION=0.171.0
+  NODE_VERSION=26.14.0
 
-  export TZ=Europe/Oslo
+  export TZ=Asia/Shanghai
 
   # Install Dart Sass
   echo "Installing Dart Sass ${DART_SASS_VERSION}..."
