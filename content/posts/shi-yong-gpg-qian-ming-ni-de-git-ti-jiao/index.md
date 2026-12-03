@@ -54,7 +54,7 @@ RSA keys may be between 1024 and 4096 bits long.
 What keysize do you want? (3072)
 ```
 
-输入的长度一般在 1024 至 4096 之间
+> 建议长度 4096 确保安全性，在未来你可能还需要考虑迁移到后量子的签名算法（GPG 尚未支持）
 
 随后要求设置密钥的过期时间
 
@@ -128,25 +128,27 @@ gpg --delete-key 长ID
 gpg --armor --export 长ID
 ```
 
-然后你就得到了一串以 `-----BEGIN PGP PUBLIC KEY BLOCK-----` 开头以 `-----END PGP PUBLIC KEY BLOCK-----` 结尾的公钥。不要遗漏前后的标志，全部复制。
+然后你就得到了一串以 `-----BEGIN PGP PUBLIC KEY BLOCK-----` 开头，并以 `-----END PGP PUBLIC KEY BLOCK-----` 结尾的公钥。由于这里加入了 `--armor`，因此内容以可见字符的形式展示，方便复制与处理。
 
-# 让 GitHub 认识我们的公钥
+随后你需要复制包括前后两个标致在内的全部文本。
 
-转到 [GitHub 设置中](https://github.com/settings/keys)。点击“New GPG Key”，名字看自己心情，内容粘贴刚才复制的公钥。
+# 让 GitHub 认识新生成的公钥
+
+转到 [GitHub 设置中](https://github.com/settings/keys)。点击“New GPG Key”，名字可以按照自己的用途或者所在设备等方式命名，内容则粘贴刚才复制的公钥文本。
 
 ![](gh-add-key.webp)
 
-然后“Add Key”并通过账户的验证
+然后 `Add Key` 并通过账户的验证
 
-你可以勾选上“Vigilant mode”来表明哪些是自己的 commits，但这会影响到之前未签名的 commits。
+此外还能勾选上 `Vigilant mode` 来表明哪些是自己的 commits，但这会导致之前未签名的 commits 显示未验证字样。
 
 ![](gh-verify.webp)
 
-到此，GitHub 已经认识了我们的公钥，之后签名的 commits 都会标记为 `Verified`。
+到此，GitHub 已经认识了签名所需要的公钥，之后私钥签名的 commits 都会被识别并标记为 `Verified`。
 
 # 让 Git 对 commits 签名
 
-使用下面的命令告诉 Git 用我的哪个 GPG 密钥进行签名
+使用下面的命令告诉 Git 使用哪个 GPG 密钥进行签名
 
 ```
 git config --global user.signingkey 长ID
