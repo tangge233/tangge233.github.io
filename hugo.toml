@@ -2,3 +2,4 @@ baseURL = 'https://blog.tangge233.top/'
 locale = 'zh-Hans-CN'
 title = 'tangge233 的备忘录'
 theme = 'hugo-theme-stack'
+enableRobotsTXT = true
