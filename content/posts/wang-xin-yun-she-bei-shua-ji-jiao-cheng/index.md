@@ -32,7 +32,7 @@ categories = ['Deploy']
 
 | 名称 | 备注 | 下载地址 |
 | --- | --- | --- |
-| Armbian | Debian 的一个分支<br>请下载 /*_minimal.burn.img 版本的文件，如果你不知道下载哪个，那就[直接点击这个下载](https://mirror.ghproxy.com/?q=https%3A%2F%2Fgithub.com%2Fhzyitc%2Farmbian-onecloud%2Freleases%2Fdownload%2Fci-20240311-162146-UTC%2FArmbian-unofficial_24.5.0-trunk_Onecloud_bookworm_current_6.6.21_minimal.burn.img.xz) | [Github](https://github.com/hzyitc/armbian-onecloud/releases) |
+| Armbian | Debian 的一个分支，请下载 /*_minimal.burn.img 版本的文件。如果你不知道下载哪个，那就[直接点击这个下载](https://mirror.ghproxy.com/?q=https%3A%2F%2Fgithub.com%2Fhzyitc%2Farmbian-onecloud%2Freleases%2Fdownload%2Fci-20240311-162146-UTC%2FArmbian-unofficial_24.5.0-trunk_Onecloud_bookworm_current_6.6.21_minimal.burn.img.xz) | [Github](https://github.com/hzyitc/armbian-onecloud/releases) |
 | MobaXterm | 万能连接工具 | [官网地址](https://mobaxterm.mobatek.net/download-home-edition.html) |
 | 晶晨线刷工具 | 建议安装 2.1.6.8 版本，高版本在刷机的最后步骤会莫名其妙的报错 | [蓝奏云盘](https://tangge233.lanzoum.com/iW5LI115dfhi) |
 

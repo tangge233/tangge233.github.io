@@ -1,4 +1,4 @@
 baseURL = 'https://blog.tangge233.top/'
-languageCode = 'zh-cn'
+locale = 'zh-Hans-CN'
 title = 'tangge233 的备忘录'
 theme = 'hugo-theme-stack'
