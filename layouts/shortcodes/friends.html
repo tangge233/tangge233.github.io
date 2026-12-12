@@ -3,7 +3,8 @@
 {{- if $entries -}}
   {{- $baseCSS := resources.Get "css/friends/base.css" -}}
   {{- $graphCSS := resources.Get "css/friends/graph.css" -}}
-  {{- $css := resources.Concat "css/friends.css" (slice $baseCSS $graphCSS) | minify | fingerprint -}}
+  {{- $breakoutCSS := resources.Get "css/friends/breakout.css" -}}
+  {{- $css := resources.Concat "css/friends.css" (slice $baseCSS $graphCSS $breakoutCSS) | minify | fingerprint -}}
   {{- $js := resources.Get "js/friends/main.js" | js.Build (dict "format" "esm" "minify" true) | fingerprint -}}
   <link rel="stylesheet" href="{{ $css.RelPermalink }}" integrity="{{ $css.Data.Integrity }}">
   <div class="friends-hub" data-friends-hub>
@@ -11,6 +12,7 @@
       <div class="friends-hub__tabs" role="tablist" aria-label="友链视图">
         <button type="button" class="friends-hub__tab is-active" id="friends-tab-graph" role="tab" aria-controls="friends-panel-graph" aria-selected="true" tabindex="0" data-friends-view="graph">图谱</button>
         <button type="button" class="friends-hub__tab" id="friends-tab-cards" role="tab" aria-controls="friends-panel-cards" aria-selected="false" tabindex="-1" data-friends-view="cards">卡片</button>
+        <button type="button" class="friends-hub__tab" id="friends-tab-breakout" role="tab" aria-controls="friends-panel-breakout" aria-selected="false" tabindex="-1" data-friends-view="breakout">打砖块</button>
       </div>
     </div>
 
@@ -31,6 +33,10 @@
 
     <section class="friends-hub__panel" id="friends-panel-cards" role="tabpanel" aria-labelledby="friends-tab-cards" hidden>
       <div class="friends-cards" data-friends-cards></div>
+    </section>
+
+    <section class="friends-hub__panel" id="friends-panel-breakout" role="tabpanel" aria-labelledby="friends-tab-breakout" hidden>
+      <div class="friends-breakout" data-friends-breakout></div>
     </section>
 
     <script type="application/json" data-friends-data>{{ dict "friends" $entries | jsonify | safeJS }}</script>

@@ -1,4 +1,4 @@
-# 友链数据：图谱和卡片两个视图共用这一份，新增好友只改这里
+# 友链数据：图谱、卡片和打砖块三个视图共用这一份，新增好友只改这里
 - name: 盐木の备忘录
   url: https://ski.ink/
   avatar: /avatars/saltwood.webp
