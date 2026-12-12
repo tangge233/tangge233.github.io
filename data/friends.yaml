@@ -1,33 +1,33 @@
 # 友链数据：图谱、卡片和打砖块三个视图共用这一份，新增好友只改这里
-- name: 盐木の备忘录
+- name: 盐林格勒 | Saltlingrad
   url: https://ski.ink/
-  avatar: /avatars/saltwood.webp
-  word: Luctor et emergo.
+  avatar: https://avatar.ski.ink
+  word: 卷土重来未可知
 
 - name: 阳帆の小窝
   url: https://blog.wolfyang.fan/
-  avatar: /avatars/WolfYangFan.webp
+  avatar: https://blog.wolfyang.fan/favicon.png
   word: 黄鹤一去不复返，白云千载空悠悠
 
 - name: Hill233 的小窝
   url: https://suki.ink/
-  avatar: /avatars/hill233.webp
-  word: 不知道写什么……
+  avatar: https://suki.ink/upload/avatar.webp
+  word: 只是一个普普通通的 blog 罢了
 
 - name: 天天的糖果屋
   url: https://blog.rqwq.link/
-  avatar: /avatars/ruatt.webp
+  avatar: https://blog.rqwq.link/img/avatar.webp
   word: Walk softly through the world.
 
 - name: 熊猫の小窝
   url: https://www.pysio.online/
-  avatar: /avatars/pysio.jpg
+  avatar: https://cdn.akaere.online/https://avatars.githubusercontent.com/u/71202163
   word: 一个温暖的家
 
-- name: Pigeon's Home
+- name: 流年如鸽
   url: https://itspigeon.xin/
-  avatar: /avatars/pigeon.webp
-  word: 流年如鸽
+  avatar: https://img.z4a.net/images/2025/03/22/pigeon-avatar.png
+  word: Live a life you will remember.
 
 - name: Chiloven's Blog
   url: https://www.chiloven.top
