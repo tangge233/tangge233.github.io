@@ -1,6 +1,6 @@
 {{- $entries := slice -}}
 
-{{- range $index, $friend := site.Data.friends -}}
+{{- range $index, $friend := hugo.Data.friends -}}
   {{- $name := $friend.name | default "" -}}
   {{- $url := $friend.url | default "" -}}
   {{- $avatar := $friend.avatar | default "" -}}
