@@ -1,0 +1,41 @@
+{{- $entries := partial "friends/prepare.html" . -}}
+
+{{- if $entries -}}
+  {{- $baseCSS := resources.Get "css/friends/base.css" -}}
+  {{- $graphCSS := resources.Get "css/friends/graph.css" -}}
+  {{- $css := resources.Concat "css/friends.css" (slice $baseCSS $graphCSS) | minify | fingerprint -}}
+  {{- $js := resources.Get "js/friends/main.js" | js.Build (dict "format" "esm" "minify" true) | fingerprint -}}
+  <link rel="stylesheet" href="{{ $css.RelPermalink }}" integrity="{{ $css.Data.Integrity }}">
+  <div class="friends-hub" data-friends-hub>
+    <div class="friends-hub__toolbar">
+      <div class="friends-hub__tabs" role="tablist" aria-label="友链视图">
+        <button type="button" class="friends-hub__tab is-active" id="friends-tab-graph" role="tab" aria-controls="friends-panel-graph" aria-selected="true" tabindex="0" data-friends-view="graph">图谱</button>
+        <button type="button" class="friends-hub__tab" id="friends-tab-cards" role="tab" aria-controls="friends-panel-cards" aria-selected="false" tabindex="-1" data-friends-view="cards">卡片</button>
+      </div>
+    </div>
+
+    <!-- 无 JS 时只显示这份列表，JS 就绪后会被移除 -->
+    <nav class="friends-fallback" data-friends-fallback aria-label="友链列表">
+      {{- range $entries }}
+        <a class="friends-fallback__item" href="{{ .url }}" target="_blank" rel="noopener">
+          <img class="friends-fallback__avatar" src="{{ .avatar }}" alt="" width="24" height="24" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='/favicon.ico'">
+          <span>{{ .name }}</span>
+          <span class="friends-fallback__host">{{ .host }}</span>
+        </a>
+      {{- end }}
+    </nav>
+
+    <section class="friends-hub__panel" id="friends-panel-graph" role="tabpanel" aria-labelledby="friends-tab-graph" hidden>
+      <div class="friends-graph" data-friends-graph></div>
+    </section>
+
+    <section class="friends-hub__panel" id="friends-panel-cards" role="tabpanel" aria-labelledby="friends-tab-cards" hidden>
+      <div class="friends-cards" data-friends-cards></div>
+    </section>
+
+    <script type="application/json" data-friends-data>{{ dict "friends" $entries | jsonify | safeJS }}</script>
+  </div>
+  <script type="module" src="{{ $js.RelPermalink }}" integrity="{{ $js.Data.Integrity }}"></script>
+{{- else -}}
+  <p class="friends-hub__empty">还没有添加友链</p>
+{{- end -}}

@@ -1,0 +1,134 @@
+/* 友链图谱：画布、节点、连线、共享卡片 */
+
+.friends-graph {
+  position: relative;
+  overflow-x: auto;
+  overflow-y: hidden;
+  max-width: 100%;
+  border: 1px solid var(--card-separator-color);
+  border-radius: var(--card-border-radius);
+  background-color: var(--body-background);
+  background-image: radial-gradient(circle, var(--card-separator-color) 1px, transparent 1px);
+  background-size: 1.8rem 1.8rem;
+  overscroll-behavior-x: contain;
+}
+
+.friends-graph__stage {
+  position: relative;
+  margin: 0 auto;
+}
+
+.friends-graph__links {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.friends-graph__link {
+  fill: none;
+  stroke: var(--accent-color);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-opacity: 0.24;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: friends-draw 0.5s ease forwards;
+  animation-delay: calc(var(--i, 0) * 28ms);
+  transition: stroke-opacity 0.18s ease, stroke-width 0.18s ease;
+}
+
+.friends-graph__link.is-active {
+  stroke-opacity: 0.85;
+  stroke-width: 2.2;
+}
+
+@keyframes friends-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.fg-node {
+  position: absolute;
+  z-index: 3;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.3rem 0.4rem;
+  color: var(--card-text-color-secondary);
+  font-family: var(--code-font-family);
+  font-size: 1.2rem;
+  line-height: 1.2;
+  white-space: nowrap;
+  transform: translateY(-50%);
+  transition: opacity 0.18s ease, color 0.18s ease;
+}
+
+.fg-node--tld {
+  gap: 0.5rem;
+  padding: 0.35rem 0.9rem;
+  border: 1px solid var(--card-separator-color);
+  border-radius: 999px;
+  background: var(--card-background);
+  color: var(--card-text-color-main);
+  font-weight: 600;
+}
+
+.fg-node__dot {
+  flex: none;
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background: var(--accent-color);
+}
+
+.fg-node__count {
+  min-width: 1.6rem;
+  padding: 0.1rem 0.45rem;
+  border-radius: 999px;
+  background: var(--card-background-selected);
+  color: var(--card-text-color-secondary);
+  font-size: 1rem;
+  text-align: center;
+}
+
+.fg-node.is-active {
+  color: var(--card-text-color-main);
+}
+
+.fg-node--tld.is-active {
+  border-color: var(--accent-color);
+}
+
+/* 图谱里的卡片沿用共享卡片，只补绝对定位和悬停放大 */
+.friends-graph .friend-card {
+  position: absolute;
+  z-index: 4;
+  width: 22rem;
+  transform: translateY(-50%);
+}
+
+.friends-graph .friend-card:hover,
+.friends-graph .friend-card:focus-visible {
+  z-index: 10;
+  transform: translateY(-50%) scale(var(--friend-card-hover-scale));
+}
+
+.friends-graph .friend-card.is-active {
+  border-color: var(--accent-color);
+}
+
+.friends-graph.is-highlighting .fg-node:not(.is-active),
+.friends-graph.is-highlighting .friends-graph__link:not(.is-active),
+.friends-graph.is-highlighting .friend-card:not(.is-active) {
+  opacity: 0.32;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .friends-graph__link {
+    animation: none;
+    stroke-dashoffset: 0;
+  }
+}

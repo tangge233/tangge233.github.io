@@ -1,0 +1,41 @@
+{{- $entries := slice -}}
+
+{{- range $index, $friend := site.Data.friends -}}
+  {{- $name := $friend.name | default "" -}}
+  {{- $url := $friend.url | default "" -}}
+  {{- $avatar := $friend.avatar | default "" -}}
+  {{- $word := $friend.word | default "" -}}
+
+  {{- if or (not $name) (not $url) -}}
+    {{- warnf "friends: entry %d is missing name or url, skipped" $index -}}
+  {{- else -}}
+    {{- $parsed := urls.Parse $url -}}
+    {{- $host := "" -}}
+    {{- with $parsed.Hostname -}}
+      {{- $host = lower (strings.TrimSuffix "." .) -}}
+    {{- end -}}
+
+    {{- if not $host -}}
+      {{- warnf "friends: %q has an invalid url %q, skipped" $name $url -}}
+    {{- else -}}
+      {{- $groupHost := strings.TrimPrefix "www." $host -}}
+      {{- $labels := collections.Reverse (split $groupHost ".") -}}
+
+      {{- if not $avatar -}}
+        {{- warnf "friends: %q is missing avatar, using favicon" $name -}}
+        {{- $avatar = "/favicon.ico" -}}
+      {{- end -}}
+
+      {{- $entries = $entries | append (dict
+        "name" $name
+        "url" $url
+        "avatar" $avatar
+        "word" $word
+        "host" $host
+        "labels" $labels
+      ) -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+
+{{- return $entries -}}

@@ -1,0 +1,30 @@
+# 友链数据：图谱和卡片两个视图共用这一份，新增好友只改这里
+- name: 盐木の备忘录
+  url: https://ski.ink/
+  avatar: /avatars/saltwood.webp
+  word: Luctor et emergo.
+
+- name: 阳帆の小窝
+  url: https://blog.wolfyang.fan/
+  avatar: /avatars/WolfYangFan.webp
+  word: 黄鹤一去不复返，白云千载空悠悠
+
+- name: Hill233 的小窝
+  url: https://suki.ink/
+  avatar: /avatars/hill233.webp
+  word: 不知道写什么……
+
+- name: 天天的糖果屋
+  url: https://blog.rqwq.link/
+  avatar: /avatars/ruatt.webp
+  word: Walk softly through the world.
+
+- name: 熊猫の小窝
+  url: https://www.pysio.online/
+  avatar: /avatars/pysio.jpg
+  word: 一个温暖的家
+
+- name: Pigeon's Home
+  url: https://itspigeon.xin/
+  avatar: /avatars/pigeon.webp
+  word: 流年如鸽
